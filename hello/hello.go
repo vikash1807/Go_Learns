@@ -2,12 +2,28 @@ package main
 
 import (
 	"fmt"
+	"log"
+
 	"example.com/greetings"
 )
 
 func main() {
-	// get a greeting message and print.
+	// Set properties of a predefined Logger, including
+	// the log entry prefix, and a flag to disable 
+	// timestamps etc.
 
-	message := greetings.Greet("Vikash")
+	log.SetPrefix("greetings: ")
+	log.SetFlags(0)
+
+	// request a greeting message.
+	message, err := greetings.Greet("Vikash")
+
+	// if an error is returned, print it to the console	and
+	// exit the program.
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// if no error is returned, print message to the console.
 	fmt.Println(message)
 }
